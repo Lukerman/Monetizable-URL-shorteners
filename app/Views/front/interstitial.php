@@ -20,7 +20,8 @@
         <?= $ad_js ?? '<!-- Ad Space -->' ?>
     </div>
 
-    <a href="<?= htmlspecialchars($link['long_url']) ?>" id="skipBtn" class="btn btn-outline-light disabled">Skip Ad</a>
+    <!-- Use destination_url instead of long_url for Geo Targeting compat -->
+    <a href="<?= htmlspecialchars($destination_url ?? $link['long_url']) ?>" id="skipBtn" class="btn btn-outline-light disabled">Skip Ad</a>
 </div>
 
 <script>

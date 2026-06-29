@@ -46,6 +46,8 @@ $router->post('/domains/add', [\App\Controllers\DomainController::class, 'add'])
 $router->post('/domains/verify/{id}', [\App\Controllers\DomainController::class, 'verify']);
 
 // API Endpoints
+$router->get('/api-docs', [\App\Controllers\DeveloperController::class, 'apiDocs']);
+
 $router->post('/api/v1/shorten', [\App\Controllers\LinkController::class, 'shorten']);
 $router->post('/api/v1/ai-generate', [\App\Controllers\AIController::class, 'generate']);
 

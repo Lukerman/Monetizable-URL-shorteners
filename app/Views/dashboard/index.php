@@ -35,6 +35,23 @@
                         <button type="button" class="btn btn-sm btn-outline-info ai-btn" onclick="generateAI('title')"><i class="bi bi-magic"></i> AI Optimize Title</button>
                     </div>
                     <div class="col-12 mt-3">
+                        <button class="btn btn-sm btn-outline-secondary mb-2" type="button" data-bs-toggle="collapse" data-bs-target="#geoTargeting" aria-expanded="false" aria-controls="geoTargeting">
+                            <i class="bi bi-globe"></i> Add Geo-Targeting
+                        </button>
+                        <div class="collapse" id="geoTargeting">
+                            <div class="card card-body bg-dark border-secondary">
+                                <label class="text-muted small mb-1">Country Code (e.g. US, GB, IN) : URL</label>
+                                <div id="geoFields">
+                                    <div class="input-group mb-2">
+                                        <input type="text" name="geo_country[]" class="form-control bg-dark text-white border-secondary" placeholder="US">
+                                        <input type="url" name="geo_url[]" class="form-control bg-dark text-white border-secondary w-50" placeholder="https://example.com/us">
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-sm btn-outline-primary" onclick="addGeoField()">+ Add Another Country</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 mt-3">
                         <div class="form-check form-switch">
                             <input class="form-check-input" type="checkbox" name="is_monetized" id="monetizeCheck">
                             <label class="form-check-label" for="monetizeCheck">Monetize this link (Show Ads)</label>
@@ -49,6 +66,14 @@
         </div>
 
         <script>
+        function addGeoField() {
+            const html = `<div class="input-group mb-2">
+                            <input type="text" name="geo_country[]" class="form-control bg-dark text-white border-secondary" placeholder="GB">
+                            <input type="url" name="geo_url[]" class="form-control bg-dark text-white border-secondary w-50" placeholder="https://example.com/gb">
+                          </div>`;
+            document.getElementById('geoFields').insertAdjacentHTML('beforeend', html);
+        }
+
         function generateAI(type) {
             const urlInput = document.querySelector('input[name="long_url"]').value;
             if(!urlInput) {

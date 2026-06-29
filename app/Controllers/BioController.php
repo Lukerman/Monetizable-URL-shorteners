@@ -25,7 +25,9 @@ class BioController extends Controller {
         $alias = $_POST['alias'] ?? substr(md5(uniqid()), 0, 8);
         $title = $_POST['title'] ?? 'My Bio Page';
 
-        if ($this->bioModel->findByAlias($alias)) {
+        $full_alias = 'bio-' . $alias;
+
+        if ($this->bioModel->findByAlias($full_alias)) {
             die("Alias already in use. Go back and try another.");
         }
 
@@ -40,7 +42,7 @@ class BioController extends Controller {
 
         $this->bioModel->create([
             'user_id' => $_SESSION['user_id'],
-            'alias' => 'bio-' . $alias,
+            'alias' => $full_alias,
             'title' => $title,
             'content' => $default_content
         ]);

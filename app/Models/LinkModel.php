@@ -19,14 +19,15 @@ class LinkModel extends Model {
     }
 
     public function create($data) {
-        $stmt = $this->db->prepare("INSERT INTO links (user_id, domain_id, long_url, alias, title, is_monetized) VALUES (?, ?, ?, ?, ?, ?)");
+        $stmt = $this->db->prepare("INSERT INTO links (user_id, domain_id, long_url, alias, title, is_monetized, geo_targeting) VALUES (?, ?, ?, ?, ?, ?, ?)");
         return $stmt->execute([
             $data['user_id'],
             $data['domain_id'] ?? null,
             $data['long_url'],
             $data['alias'],
             $data['title'] ?? null,
-            $data['is_monetized']
+            $data['is_monetized'],
+            $data['geo_targeting'] ?? null
         ]);
     }
 
