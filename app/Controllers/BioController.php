@@ -49,8 +49,10 @@ class BioController extends Controller {
     }
 
     public function show($alias) {
-        // Strip 'bio-' prefix if checking direct alias, but our route captures the whole thing
-        $page = $this->bioModel->findByAlias($alias);
+        // Our route is '/bio-{alias}', so $alias here does not contain the 'bio-' prefix.
+        // But we save it in the DB with the 'bio-' prefix to avoid collision with standard links.
+        $page = $this->bioModel->findByAlias('bio-' . $alias);
+
         if (!$page) {
             http_response_code(404);
             die("Bio page not found.");

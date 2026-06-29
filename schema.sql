@@ -61,7 +61,9 @@ CREATE TABLE IF NOT EXISTS `plans` (
 
 -- Insert Free Plan
 INSERT INTO `plans` (`name`, `price_monthly`, `price_yearly`, `features`) VALUES
-('Free', 0.00, 0.00, '{"links": 100, "domains": 1, "qr_codes": 5, "bio_pages": 1}');
+('Free', 0.00, 0.00, '{"links": 100, "domains": 1, "qr_codes": 5, "bio_pages": 1}'),
+('Starter', 9.99, 99.00, '{"links": 1000, "domains": 3, "qr_codes": 25, "bio_pages": 5}'),
+('Pro', 29.99, 299.00, '{"links": 10000, "domains": 10, "qr_codes": 100, "bio_pages": 20}');
 
 -- Domains Table (Custom Domains)
 CREATE TABLE IF NOT EXISTS `domains` (

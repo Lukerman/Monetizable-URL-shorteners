@@ -8,6 +8,11 @@ use App\Controllers\AuthController;
 
 $router->get('/', [HomeController::class, 'index']);
 
+// Billing & Subscriptions
+$router->get('/pricing', [\App\Controllers\PlanController::class, 'pricing']);
+$router->get('/checkout/{id}', [\App\Controllers\PlanController::class, 'checkout']);
+$router->post('/checkout/process', [\App\Controllers\PlanController::class, 'processCheckout']);
+
 // Auth Routes
 $router->get('/login', [AuthController::class, 'loginForm']);
 $router->post('/login', [AuthController::class, 'login']);
@@ -31,8 +36,18 @@ $router->post('/bio-pages/create', [\App\Controllers\BioController::class, 'crea
 $router->get('/qr-codes', [\App\Controllers\QRController::class, 'index']);
 $router->post('/qr-codes/generate', [\App\Controllers\QRController::class, 'generate']);
 
+// Financials
+$router->get('/financial', [\App\Controllers\FinancialController::class, 'index']);
+$router->post('/financial/withdraw', [\App\Controllers\FinancialController::class, 'requestWithdrawal']);
+
+// Domains
+$router->get('/domains', [\App\Controllers\DomainController::class, 'index']);
+$router->post('/domains/add', [\App\Controllers\DomainController::class, 'add']);
+$router->post('/domains/verify/{id}', [\App\Controllers\DomainController::class, 'verify']);
+
 // API Endpoints
 $router->post('/api/v1/shorten', [\App\Controllers\LinkController::class, 'shorten']);
+$router->post('/api/v1/ai-generate', [\App\Controllers\AIController::class, 'generate']);
 
 // Redirect Engine - MUST BE LAST
 $router->get('/bio-{alias}', [\App\Controllers\BioController::class, 'show']);

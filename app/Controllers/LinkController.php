@@ -17,7 +17,15 @@ class LinkController extends Controller {
         if (!isset($_SESSION['user_id'])) $this->redirect('/login');
 
         $links = $this->linkModel->getUserLinks($_SESSION['user_id']);
-        $this->view('dashboard/index', ['title' => 'Dashboard', 'links' => $links]);
+
+        $domainModel = new \App\Models\DomainModel();
+        $active_domains = $domainModel->getActiveUserDomains($_SESSION['user_id']);
+
+        $this->view('dashboard/index', [
+            'title' => 'Dashboard',
+            'links' => $links,
+            'active_domains' => $active_domains
+        ]);
     }
 
     public function shorten() {
@@ -43,14 +51,27 @@ class LinkController extends Controller {
             $this->json(['error' => 'Alias already in use']);
         }
 
+        $domain_id = !empty($_POST['domain_id']) ? $_POST['domain_id'] : null;
+        $title = $_POST['title'] ?? null;
+
         $this->linkModel->create([
             'user_id' => $_SESSION['user_id'],
+            'domain_id' => $domain_id,
             'long_url' => $long_url,
             'alias' => $alias,
+            'title' => $title,
             'is_monetized' => $is_monetized
         ]);
 
         $short_url = (isset($_SERVER['HTTPS']) ? "https" : "http") . "://$_SERVER[HTTP_HOST]/" . $alias;
+
+        if ($domain_id) {
+            $domainModel = new \App\Models\DomainModel();
+            $d = $domainModel->findByIdAndUser($domain_id, $_SESSION['user_id']);
+            if ($d) {
+                $short_url = "http://" . $d['domain'] . "/" . $alias;
+            }
+        }
         $this->json(['success' => true, 'short_url' => $short_url]);
     }
 
@@ -85,6 +106,10 @@ class LinkController extends Controller {
 
         // Check if monetization/interstitial is enabled
         if ($link['is_monetized'] == 1) {
+            // Credit the link owner for the monetized click (e.g. $0.001 per click = $1 CPM)
+            $earningModel = new \App\Models\EarningModel();
+            $earningModel->logEarning($link['user_id'], 0.001, 'click', 'Monetized click on alias: ' . $alias);
+
             $settingModel = new SettingModel();
             $ad_js = $settingModel->get('ad_interstitial_js');
             $this->view('front/interstitial', [
