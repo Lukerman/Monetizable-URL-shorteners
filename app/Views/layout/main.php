@@ -16,6 +16,12 @@
             -webkit-backdrop-filter: blur(15px);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 15px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2);
         }
         .navbar-glass {
             background: rgba(18, 18, 18, 0.8);
@@ -26,10 +32,33 @@
             background: linear-gradient(45deg, #0d6efd, #6610f2);
             color: #fff;
             border: none;
+            transition: all 0.3s ease;
         }
         .btn-gradient:hover {
             color: #fff;
             opacity: 0.9;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(13, 110, 253, 0.4);
+        }
+        .list-group-item {
+            transition: all 0.2s ease;
+        }
+        .list-group-item:not(.active):hover {
+            background: rgba(255, 255, 255, 0.1) !important;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121212;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
         }
     </style>
 </head>

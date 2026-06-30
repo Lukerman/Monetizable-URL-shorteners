@@ -3,7 +3,7 @@
     <div class="col-md-3">
         <div class="list-group glass-card">
             <a href="/dashboard" class="list-group-item list-group-item-action active bg-primary border-0">Dashboard</a>
-            <a href="/links" class="list-group-item list-group-item-action bg-transparent text-white border-secondary">My Links</a>
+            <a href="/dashboard" class="list-group-item list-group-item-action bg-transparent text-white border-secondary">My Links</a>
             <a href="/domains" class="list-group-item list-group-item-action bg-transparent text-white border-secondary">Custom Domains</a>
             <a href="/financial" class="list-group-item list-group-item-action bg-transparent text-white border-secondary">Financials</a>
             <a href="/bio-pages" class="list-group-item list-group-item-action bg-transparent text-white border-secondary">Bio Pages</a>

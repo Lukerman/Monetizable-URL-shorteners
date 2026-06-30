@@ -22,6 +22,10 @@
                     <label class="form-label">Password</label>
                     <input type="password" name="password" class="form-control bg-dark text-white border-secondary" required>
                 </div>
+                <div class="mb-4 form-check">
+                    <input type="checkbox" name="remember_me" class="form-check-input bg-dark border-secondary" id="rememberMe">
+                    <label class="form-check-label text-muted" for="rememberMe">Remember Me</label>
+                </div>
                 <button type="submit" class="btn btn-gradient w-100 py-2">Login</button>
             </form>
             <div class="text-center mt-3">

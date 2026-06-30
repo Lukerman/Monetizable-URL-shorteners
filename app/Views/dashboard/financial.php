@@ -4,7 +4,7 @@
         <div class="list-group glass-card">
             <a href="/dashboard" class="list-group-item list-group-item-action bg-transparent text-white border-secondary">Dashboard</a>
             <a href="/financial" class="list-group-item list-group-item-action active bg-success border-0">Financials</a>
-            <a href="/links" class="list-group-item list-group-item-action bg-transparent text-white border-secondary">My Links</a>
+            <a href="/dashboard" class="list-group-item list-group-item-action bg-transparent text-white border-secondary">My Links</a>
         </div>
     </div>
 

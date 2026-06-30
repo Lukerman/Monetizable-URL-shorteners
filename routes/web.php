@@ -31,6 +31,8 @@ $router->get('/analytics/{alias}', [\App\Controllers\AnalyticsController::class,
 // Bio Pages
 $router->get('/bio-pages', [\App\Controllers\BioController::class, 'index']);
 $router->post('/bio-pages/create', [\App\Controllers\BioController::class, 'create']);
+$router->get('/bio-pages/edit/{alias}', [\App\Controllers\BioController::class, 'edit']);
+$router->post('/bio-pages/edit/{alias}', [\App\Controllers\BioController::class, 'update']);
 
 // QR Codes
 $router->get('/qr-codes', [\App\Controllers\QRController::class, 'index']);

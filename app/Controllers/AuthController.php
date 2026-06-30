@@ -28,6 +28,13 @@ class AuthController extends Controller {
         if ($user && password_verify($password, $user['password'])) {
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['user_role'] = $user['role'];
+
+            if (isset($_POST['remember_me'])) {
+                $token = bin2hex(random_bytes(32));
+                $this->userModel->updateRememberToken($user['id'], $token);
+                setcookie('remember_me', $token, time() + (86400 * 30), "/", "", isset($_SERVER["HTTPS"]), true); // 30 days
+            }
+
             $this->redirect('/dashboard');
         }
 
@@ -63,6 +70,15 @@ class AuthController extends Controller {
     }
 
     public function logout() {
+        if (isset($_COOKIE['remember_me'])) {
+            $token = $_COOKIE['remember_me'];
+            $user = $this->userModel->findByRememberToken($token);
+            if ($user) {
+                $this->userModel->updateRememberToken($user['id'], null);
+            }
+            setcookie('remember_me', '', time() - 3600, "/");
+        }
+
         session_destroy();
         $this->redirect('/');
     }

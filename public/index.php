@@ -23,6 +23,16 @@ if (!file_exists(__DIR__ . '/../config/database.php')) {
     exit;
 }
 
+// Handle "Remember Me"
+if (!isset($_SESSION['user_id']) && isset($_COOKIE['remember_me'])) {
+    $userModel = new \App\Models\UserModel();
+    $user = $userModel->findByRememberToken($_COOKIE['remember_me']);
+    if ($user) {
+        $_SESSION['user_id'] = $user['id'];
+        $_SESSION['user_role'] = $user['role'];
+    }
+}
+
 $router = new Core\Router();
 
 // Load Routes
