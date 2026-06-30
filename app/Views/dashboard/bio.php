@@ -38,7 +38,7 @@
                             <h5 class="card-title"><?= htmlspecialchars($page['title']) ?></h5>
                             <p class="card-text text-muted mb-2">/<?= htmlspecialchars($page['alias']) ?></p>
                             <a href="/<?= htmlspecialchars($page['alias']) ?>" target="_blank" class="btn btn-sm btn-outline-info">View Page</a>
-                            <button class="btn btn-sm btn-outline-warning ms-2">Edit (Coming Soon)</button>
+                            <a href="/bio-pages/edit/<?= htmlspecialchars($page['alias']) ?>" class="btn btn-sm btn-outline-warning ms-2">Edit</a>
                         </div>
                     </div>
                 </div>

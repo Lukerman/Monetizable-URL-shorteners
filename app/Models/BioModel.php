@@ -27,4 +27,13 @@ class BioModel extends Model {
             $data['content']
         ]);
     }
+
+    public function update($id, $data) {
+        $stmt = $this->db->prepare("UPDATE bio_pages SET title = ?, content = ? WHERE id = ?");
+        return $stmt->execute([
+            $data['title'],
+            $data['content'],
+            $id
+        ]);
+    }
 }

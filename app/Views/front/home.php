@@ -1,10 +1,12 @@
 <?php ob_start(); ?>
-<div class="row align-items-center min-vh-75 mt-5">
-    <div class="col-lg-6">
+<div class="row align-items-center min-vh-75 mt-5 py-5">
+    <div class="col-lg-6 mb-5 mb-lg-0">
         <h1 class="display-4 fw-bold mb-4">Enterprise URL Management <span class="text-primary">Evolved</span>.</h1>
         <p class="lead mb-4 text-muted">Shorten links, generate QR codes, build bio pages, and monetize your traffic globally with advanced routing and A/B testing.</p>
-        <a href="/register" class="btn btn-gradient btn-lg px-4 me-2">Get Started Free</a>
-        <a href="#features" class="btn btn-outline-light btn-lg px-4">Explore Features</a>
+        <div class="d-flex gap-3">
+            <a href="/register" class="btn btn-gradient btn-lg px-4">Get Started Free</a>
+            <a href="#features" class="btn btn-outline-light btn-lg px-4">Explore Features</a>
+        </div>
     </div>
     <div class="col-lg-6">
         <div class="glass-card p-4 text-center mt-4 mt-lg-0">
